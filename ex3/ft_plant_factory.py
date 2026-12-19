@@ -1,6 +1,6 @@
 class Plant:
     def __init__(self, name: str, height: float,
-                 age_in_days: int, growth_rate: float) -> None:
+                 age_in_days: int, growth_rate: float = 0.0) -> None:
         self.name = name
         self.height = round(height, 1)
         self.age_in_days = age_in_days

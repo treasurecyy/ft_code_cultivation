@@ -1,21 +1,21 @@
 class Plant:
     def __init__(self, name: str, height: float, age_in_days: int,
-                 growth_rate: float) -> None:
-        self.name = name
+                 growth_rate: float = 0.0) -> None:
+        self._name = name
         self._height = 0.0
         self._age_in_days = 0
-        self.growth_rate = growth_rate
+        self._growth_rate = growth_rate
         self.set_height(height)
-        self.set_age_in_days(age_in_days)
+        self.set_age(age_in_days)
 
     def grow(self) -> None:
-        self._height = round(self._height + self.growth_rate, 1)
+        self._height = round(self._height + self._growth_rate, 1)
 
     def age(self) -> None:
         self._age_in_days += 1
 
     def show(self) -> None:
-        print(f"Created: {self.name}: "
+        print(f"Created: {self._name}: "
               f"{self._height}cm, "
               f"{self._age_in_days} days old")
 
@@ -23,20 +23,20 @@ class Plant:
         if height >= 0:
             self._height = round(height, 1)
         else:
-            print(f"{self.name}: Error, height can't be negative")
+            print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
 
-    def set_age_in_days(self, age_in_days: int) -> None:
+    def set_age(self, age_in_days: int) -> None:
         if age_in_days >= 0:
             self._age_in_days = age_in_days
         else:
-            print(f"{self.name}: Error, age can't be negative")
+            print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
 
     def get_height(self) -> float:
         return self._height
 
-    def get_age_in_days(self) -> int:
+    def get_age(self) -> int:
         return self._age_in_days
 
 
@@ -47,12 +47,12 @@ if __name__ == "__main__":
     rose.show()
     print()
     rose.set_height(25)
-    rose.set_age_in_days(30)
+    rose.set_age(30)
     print(f"Height updated: {rose.get_height()}cm")
-    print(f"Age updated: {rose.get_age_in_days()} days")
+    print(f"Age updated: {rose.get_age()} days")
     print()
     rose.set_height(-1)
-    rose.set_age_in_days(-1)
+    rose.set_age(-1)
     print()
     print("Current state: ", end="")
     rose.show()

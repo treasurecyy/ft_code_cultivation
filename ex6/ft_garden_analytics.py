@@ -1,27 +1,27 @@
 class Plant:
     def __init__(self, name: str, height: float,
-                 age_in_days: int, growth_rate: float) -> None:
+                 age_in_days: int, growth_rate: float = 0.0) -> None:
         self.name = name
         self._height = 0.0
         self._age_in_days = 0
         self.growth_rate = growth_rate
         self.set_height(height)
         self.set_age_in_days(age_in_days)
-        self._Stats = self.Stats()
+        self._stats = self.Stats()
 
     def grow(self) -> None:
         self._height = round(self._height + self.growth_rate, 1)
-        self._Stats.increment_grow()
+        self._stats.increment_grow()
 
     def age(self) -> None:
         self._age_in_days += 1
-        self._Stats.increment_age()
+        self._stats.increment_age()
 
     def show(self) -> None:
         print(f"{self.name}: "
               f"{self._height}cm, "
               f"{self._age_in_days} days old")
-        self._Stats.increment_show()
+        self._stats.increment_show()
 
     def set_height(self, height: float) -> None:
         if height >= 0:
@@ -44,48 +44,52 @@ class Plant:
         return self._age_in_days
 
     @staticmethod
-    def is_old(age):
+    def is_old(age: int) -> bool:
         return age > 365
 
     @classmethod
-    def create_anonymous(cls):
+    def create_anonymous(cls) -> Plant:
         return cls("Unknown plant", 0.0, 0, 0.0)
 
     class Stats:
-        def __init__(self):
+        def __init__(self) -> None:
             self._grow_count = 0
             self._age_count = 0
             self._show_count = 0
             self._shade_count = 0
 
-        def increment_grow(self):
+        def increment_grow(self) -> None:
             self._grow_count += 1
 
-        def increment_age(self):
+        def increment_age(self) -> None:
             self._age_count += 1
 
-        def increment_show(self):
+        def increment_show(self) -> None:
             self._show_count += 1
 
-        def increment_shade(self):
+        def increment_shade(self) -> None:
             self._shade_count += 1
 
-        def display(self):
+        def display(self) -> None:
             print(f"Stats: {self._grow_count} grow, "
                   f"{self._age_count} age, "
                   f"{self._show_count} show")
 
-        def display_tree_stats(self):
+        def display_tree_stats(self) -> None:
             self.display()
             print(f"{self._shade_count} shade")
 
     def display_stats(self) -> None:
-        self._Stats.display()
+        self._stats.display()
+
+
+def display_stats(plant: Plant) -> None:
+    plant.display_stats()
 
 
 class Flower(Plant):
     def __init__(self, name: str, height: float, age_in_days: int,
-                 growth_rate: float, color: str):
+                 growth_rate: float, color: str) -> None:
         super().__init__(name, height, age_in_days, growth_rate)
         self.color = color
         self.bloomed = False
@@ -110,13 +114,13 @@ class Flower(Plant):
 
 class Tree(Plant):
     def __init__(self, name: str, height: float, age_in_days: int,
-                 growth_rate: float, trunk_diameter: float):
+                 growth_rate: float, trunk_diameter: float = 0.0) -> None:
         super().__init__(name, height, age_in_days, growth_rate)
         self.trunk_diameter = trunk_diameter
 
     def produce_shade(self) -> None:
-        self._Stats.increment_shade()
-        print(f"Tree {self.name.capitalize()} "
+        self._stats.increment_shade()
+        print(f"Tree {self.name} "
               f"now produces a shade of "
               f"{self._height:.1f}cm long and "
               f"{self.trunk_diameter:.1f}cm wide.")
@@ -131,13 +135,13 @@ class Tree(Plant):
         super().show()
         print(f"Trunk diameter: {self.trunk_diameter}cm")
 
-    def display_stats(self):
-        self._Stats.display_tree_stats()
+    def display_stats(self) -> None:
+        self._stats.display_tree_stats()
 
 
 class Vegetable(Plant):
     def __init__(self, name: str, height: float, age_in_days: int,
-                 growth_rate: float, harvest_season: str):
+                 growth_rate: float, harvest_season: str) -> None:
         super().__init__(name, height, age_in_days, growth_rate)
         self.harvest_season = harvest_season
         self.nutritional_value = 0
@@ -158,7 +162,7 @@ class Vegetable(Plant):
 
 class Seed(Flower):
     def __init__(self, name: str, height: float, age_in_days: int,
-                 growth_rate: float, color: str):
+                 growth_rate: float, color: str) -> None:
         super().__init__(name, height, age_in_days, growth_rate, color)
         self.seeds = 0
 
@@ -181,23 +185,23 @@ if __name__ == "__main__":
     rose = Flower("Rose", 15.0, 10, 8.0, "red")
     rose.show()
     print("[statistics for Rose]")
-    rose.display_stats()
+    display_stats(rose)
     print("[asking the rose to grow and bloom]")
     rose.grow()
     rose.bloom()
     rose.show()
     print("[statistics for Rose]")
-    rose.display_stats()
+    display_stats(rose)
     print()
     print("=== Tree")
     oak = Tree("Oak", 200.0, 365, 0, 5.0)
     oak.show()
     print("[statistics for Oak]")
-    oak.display_stats()
+    display_stats(oak)
     print("[asking the oak to produce shade]")
     oak.produce_shade()
     print("[statistics for Oak]")
-    oak.display_stats()
+    display_stats(oak)
     print()
     print("=== Seed")
     sunflower = Seed("Sunflower", 80.0, 45, 1.5, "yellow")
@@ -209,10 +213,10 @@ if __name__ == "__main__":
         sunflower.age()
     sunflower.show()
     print("[statistics for Sunflower]")
-    sunflower.display_stats()
+    display_stats(sunflower)
     print()
     print("=== Anonymous")
     anonymous = Plant.create_anonymous()
     anonymous.show()
     print("[statistics for Unknown plant]")
-    anonymous.display_stats()
+    display_stats(anonymous)
